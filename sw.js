@@ -1,4 +1,5 @@
-const CACHE_NAME = "fluide-shell-v112";
+const CACHE_PREFIX = "fluide-test-shell-";
+const CACHE_NAME = CACHE_PREFIX + "preview-build";
 const APP_SHELL = [
   "./mobile.css?v=1",
   "./",
@@ -16,8 +17,8 @@ const APP_SHELL = [
   "./coming-soon.html?section=actions",
   "./fonts.css?v=1",
   "./shared-header.css?v=1",
-  "./catalog.css?v=18",
-  "./catalog.js?v=4",
+  "./catalog.css?v=19",
+  "./catalog.js?v=5",
   "./session.css?v=1",
   "./session.js?v=2",
   "./images/menu/author-cover.webp",
@@ -90,7 +91,7 @@ self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches
       .keys()
-      .then((keys) => Promise.all(keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))))
+      .then((keys) => Promise.all(keys.filter((key) => key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME).map((key) => caches.delete(key))))
   );
   self.clients.claim();
 });
@@ -99,7 +100,7 @@ self.addEventListener("fetch", (event) => {
   const request = event.request;
   const url = new URL(request.url);
 
-  if (request.method !== "GET" || url.origin !== self.location.origin) return;
+  if (request.method !== "GET" || !url.href.startsWith(self.registration.scope)) return;
   if (request.headers.has("range") || url.pathname.endsWith(".mp4")) return;
 
   if (request.mode === "navigate") {
@@ -112,7 +113,7 @@ self.addEventListener("fetch", (event) => {
           }
           return response;
         })
-        .catch(() => caches.match(request).then((cached) => cached || caches.match("./index.html")))
+        .catch(() => caches.match(request, { cacheName: CACHE_NAME }).then((cached) => cached || caches.match("./index.html", { cacheName: CACHE_NAME })))
     );
     return;
   }
@@ -130,13 +131,13 @@ self.addEventListener("fetch", (event) => {
           }
           return response;
         })
-        .catch(() => caches.match(request))
+        .catch(() => caches.match(request, { cacheName: CACHE_NAME }))
     );
     return;
   }
 
   event.respondWith(
-    caches.match(request).then((cached) => {
+    caches.match(request, { cacheName: CACHE_NAME }).then((cached) => {
       const fresh = fetch(request)
         .then((response) => {
           if (response.ok) {

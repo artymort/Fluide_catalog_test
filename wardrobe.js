@@ -103,7 +103,7 @@ const genderOptions = [
 ];
 let fragrances = [];
 let currentScreen = "welcome";
-const storedState = JSON.parse(sessionStorage.getItem("fluide-wardrobe") || "null");
+const storedState = JSON.parse(sessionStorage.getItem("fluide-test-wardrobe") || "null");
 const storedRecommendationIds = Array.isArray(storedState?.recommendations) ? storedState.recommendations : [];
 const requestedView = new URLSearchParams(window.location.search).get("view");
 const state = {
@@ -129,7 +129,7 @@ function escapeHtml(value) {
 }
 
 function saveState() {
-  sessionStorage.setItem("fluide-wardrobe", JSON.stringify({
+  sessionStorage.setItem("fluide-test-wardrobe", JSON.stringify({
     gender: state.gender,
     favorites: state.favorites,
     novice: state.novice,

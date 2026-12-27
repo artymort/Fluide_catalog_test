@@ -65,7 +65,7 @@ const steps = [
   },
 ];
 
-const answers = JSON.parse(sessionStorage.getItem("fluide-selection") || "{}");
+const answers = JSON.parse(sessionStorage.getItem("fluide-test-selection") || "{}");
 let currentStep = 0;
 let fragrances = [];
 
@@ -89,12 +89,12 @@ function setAnswer(key, value, type) {
     else values.add(value);
     answers[key] = [...values];
   }
-  sessionStorage.setItem("fluide-selection", JSON.stringify(answers));
+  sessionStorage.setItem("fluide-test-selection", JSON.stringify(answers));
 }
 
 function clearStepAnswer(key) {
   delete answers[key];
-  sessionStorage.setItem("fluide-selection", JSON.stringify(answers));
+  sessionStorage.setItem("fluide-test-selection", JSON.stringify(answers));
 }
 
 function countMatches() {

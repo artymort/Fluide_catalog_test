@@ -8,7 +8,7 @@ window.addEventListener("resize", updateAppHeight);
 window.addEventListener("orientationchange", () => setTimeout(updateAppHeight, 150));
 window.visualViewport?.addEventListener("resize", updateAppHeight);
 
-const cartStorageKey = "fluide-cart-items";
+const cartStorageKey = "fluide-test-cart-items";
 const currentProductPrices = {
   "product-01": 490,
   "product-02": 490,
@@ -96,7 +96,7 @@ function cartPricing(items = readCartItems()) {
 function writeCartItems(items) {
   localStorage.setItem(cartStorageKey, JSON.stringify(items));
   const count = cartCount(items);
-  localStorage.setItem("fluide-cart-count", String(count));
+  localStorage.setItem("fluide-test-cart-count", String(count));
   document.dispatchEvent(new CustomEvent("fluide-cart-change", { detail: { count } }));
   return count;
 }
@@ -129,7 +129,7 @@ window.FluideCart = {
 
 function updateSiteCart(count = window.FluideCart.count()) {
   const safeCount = Number.isFinite(count) ? Math.max(0, count) : 0;
-  localStorage.setItem("fluide-cart-count", String(safeCount));
+  localStorage.setItem("fluide-test-cart-count", String(safeCount));
   document.querySelectorAll(".site-cart").forEach((cart) => {
     const countLabel = cart.querySelector(".site-cart__count");
     if (countLabel) countLabel.textContent = String(safeCount);

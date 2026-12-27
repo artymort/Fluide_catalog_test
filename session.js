@@ -8,8 +8,8 @@
   const warningMs = 20000;
   const recoveryMs = 600000;
   const choiceMs = 30000;
-  const deadlineKey = "fluide-session-until";
-  const generationKey = "fluide-session-generation";
+  const deadlineKey = "fluide-test-session-until";
+  const generationKey = "fluide-test-session-generation";
   const launch = document.querySelector("body > .intro");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const generation = sessionStorage.getItem(generationKey) || "0";
@@ -68,7 +68,7 @@
     clearTimeout(timer);
     mode = "finished";
     sessionStorage.setItem(generationKey, String(Date.now()));
-    for (const key of [deadlineKey, "fluide-selection", "fluide-wardrobe"]) {
+    for (const key of [deadlineKey, "fluide-test-selection", "fluide-test-wardrobe"]) {
       sessionStorage.removeItem(key);
     }
     window.FluideCart.clear();

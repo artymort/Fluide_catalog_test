@@ -1,7 +1,7 @@
 {
-  "name": "FLUIDE — парфюмерный каталог",
-  "short_name": "FLUIDE",
-  "description": "Интерактивный каталог ароматов FLUIDE Atelier",
+  "name": "FLUIDE TEST — парфюмерный каталог",
+  "short_name": "FLUIDE TEST",
+  "description": "Интерактивный каталог ароматов FLUIDE TEST Atelier",
   "lang": "ru",
   "id": "./",
   "start_url": "./index.html",

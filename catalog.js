@@ -1,4 +1,4 @@
-const banner = document.querySelector(".collection");
+const banner = document.querySelector(".menu");
 const intro = document.querySelector(".intro");
 const video = intro.querySelector("video");
 const enter = intro.querySelector(".enter");

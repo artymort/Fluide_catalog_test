@@ -44,7 +44,7 @@ const context = {
 vm.runInNewContext(fs.readFileSync("pwa.js", "utf8"), context);
 const cart = window.FluideCart;
 
-storage.set("fluide-cart-items", JSON.stringify([{ id: "011", title: "11 AMOR AMOR", volume: 30, price: 1990 }]));
+storage.set("fluide-test-cart-items", JSON.stringify([{ id: "011", title: "11 AMOR AMOR", volume: 30, price: 1990 }]));
 const migrated = cart.read();
 assert.equal(migrated[0].kind, "fragrance");
 assert.equal(migrated[0].key, "fragrance:011:30");
@@ -60,7 +60,7 @@ assert.equal(cart.total(), 490);
 
 cart.clear();
 assert.deepEqual(cart.read(), []);
-assert.equal(localStorage.getItem("fluide-cart-count"), "0");
+assert.equal(localStorage.getItem("fluide-test-cart-count"), "0");
 
 [
   { id: "gift-1", price: 3490 },
@@ -101,7 +101,7 @@ assert.equal(eightFragrancePricing.discount, 300);
 assert.equal(eightFragrancePricing.total, 3300);
 cart.clear();
 
-storage.set("fluide-cart-items", JSON.stringify([{
+storage.set("fluide-test-cart-items", JSON.stringify([{
   key: "wardrobe:legacy",
   kind: "wardrobe",
   id: "wardrobe:legacy",
